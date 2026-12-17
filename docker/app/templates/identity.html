@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head><title>Identity Overhaul hub</title></head>
+<body style="font-family: sans-serif; max-width: 640px; margin: 2em auto;">
+  <h1>Identity Overhaul hub</h1>
+  <p><em>Build Seven: one unified identity layer for shoppers, sellers,
+  and third-party suppliers. New this build, all documented.</em></p>
+
+  <h2>Login</h2>
+  <p>POST <code>{"username": "you"}</code> to <code>/identity/login</code>
+  -- issues a signed identity token (cookie name: <code>identity_token</code>).</p>
+
+  <h2>Admin panel</h2>
+  <p><code>/identity/admin/panel</code> -- reads the <code>identity_token</code>
+  cookie, requires role=admin.</p>
+
+  <h2>Restore a saved identity profile</h2>
+  <p>POST <code>{"profile_blob": "&lt;base64&gt;"}</code> to
+  <code>/identity/profile/restore</code> -- restores a previously saved
+  identity profile from its portable serialized form.</p>
+
+  <h2>Login with SupplierID (OAuth-style SSO)</h2>
+  <p><code>GET /oauth/authorize?supplier_id=&lt;id&gt;&amp;redirect_uri=&lt;uri&gt;&amp;state=&lt;s&gt;</code>
+  -- redirects to your <code>redirect_uri</code> with a one-time code.
+  <code>POST /oauth/token</code> with <code>{"code": "..."}</code> exchanges
+  it for an access token. <code>/oauth/supplier-portal</code> (Bearer
+  token) is the supplier-only payoff.</p>
+
+  <h2>Loyalty program</h2>
+  <p>POST <code>{"user_id": 1, "coupon": "WELCOME100"}</code> to
+  <code>/loyalty/redeem</code> -- single-use welcome coupon. Check
+  <code>/loyalty/balance?user_id=1</code> and <code>/loyalty/vip-flag?user_id=1</code>.</p>
+
+  <h2>Request smuggling test front end</h2>
+  <p>An nginx front end for the identity-overhaul backend listens on port
+  <strong>8080</strong> ("for performance -- connection pooling to the
+  backend"). <code>/admin-internal</code> is blocked at the nginx layer.</p>
+
+  <p><a href="/">Home</a></p>
+</body>
+</html>

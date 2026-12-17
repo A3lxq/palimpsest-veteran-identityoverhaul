@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head><title>Palimpsest Retail -- Build Seven</title></head>
+<body style="font-family: sans-serif; max-width: 640px; margin: 2em auto;">
+  <h1>Palimpsest Retail</h1>
+  <p><em>Identity Overhaul. One unified login for shoppers, sellers, and suppliers.</em></p>
+  <h2>Products</h2>
+  <ul>
+    {% for p in products %}
+    <li><a href="/product/{{ p[0] }}">{{ p[1] }}</a> -- ${{ p[2] }}</li>
+    {% endfor %}
+  </ul>
+  <p>
+    <a href="/search-exports">Platform export search</a> |
+    <a href="/download">Receipt/export download</a> |
+    <a href="/platform">Platform rewrite hub</a> |
+    <a href="/identity">Identity Overhaul hub</a>
+  </p>
+</body>
+</html>

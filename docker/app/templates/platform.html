@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><title>Platform rewrite hub</title></head>
+<body style="font-family: sans-serif; max-width: 640px; margin: 2em auto;">
+  <h1>Platform rewrite hub</h1>
+  <p><em>Carried over from Build Six, unmodified. The identity-overhaul
+  migration notes mention a "restore my saved identity profile" feature
+  that largely replaces this one, but nobody ever turned this off.</em></p>
+
+  <h2>Preview a seller email template</h2>
+  <p>POST <code>{"template": "Hi (( seller_name )), ..."}</code> (Jinja2
+  double-curly syntax, substitute real braces) to
+  <code>/seller/&lt;seller_id&gt;/email-template/preview</code> --
+  renders it with the seller's own name filled in.</p>
+
+  <h2>Account preferences</h2>
+  <p>POST <code>{"settings": {"theme": "dark"}}</code> to
+  <code>/account/&lt;user_id&gt;/preferences</code> -- merges your
+  changes into your saved preferences. See them at
+  <code>/account/&lt;user_id&gt;/dashboard</code>.</p>
+
+  <p><a href="/">Home</a></p>
+</body>
+</html>

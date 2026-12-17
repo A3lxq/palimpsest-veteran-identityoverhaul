@@ -1,0 +1,8 @@
+{
+  "name": "review-bot",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

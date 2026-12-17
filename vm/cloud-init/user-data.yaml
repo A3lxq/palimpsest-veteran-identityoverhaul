@@ -1,0 +1,38 @@
+#cloud-config
+# First-boot configuration for the "palimpsest-veteran-identityoverhaul" CTF VM
+# (Palimpsest Retail series). Native build -- no Docker, matching this
+# box's own Dockerfile's package list exactly. This file only
+# establishes accounts, packages, and SSH policy; vm/scripts/
+# remote-provision.sh (run over SSH) deploys the actual challenge.
+
+hostname: palimpsest-veteran-identityoverhaul
+manage_etc_hosts: true
+
+users:
+  - name: ctfbuilder
+    gecos: "CTF build/maintenance account (instructor-only, key-based)"
+    groups: [sudo]
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIINWBRzcSFau+QbhAJFWCihhTjcgvt1ZAVM8QCjOBHZV ctf-instructor-build-key"
+
+chpasswd:
+  expire: false
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: true
+package_upgrade: false
+packages:
+  - python3
+  - python3-venv
+  - openssh-server
+  - sudo
+  - git
+  - findutils
+
+runcmd:
+  - [bash, -c, "echo 'cloud-init base config applied' > /var/log/ctf-cloudinit.log"]

@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head><title>Verify seller</title></head>
+<body style="font-family: sans-serif; max-width: 640px; margin: 2em auto;">
+  <h1>Verify seller</h1>
+  {% if done %}
+  <p>Seller #{{ seller_id }} has been marked verified for the identity overhaul.</p>
+  {% else %}
+  <p>This page confirms a seller's "verified" badge for the identity overhaul.
+  Pass <code>?seller_id=&lt;id&gt;</code> to verify one. (This page sets no
+  X-Frame-Options or CSP frame-ancestors header -- like every page in this
+  app, it can be embedded in an iframe on any other site. It also performs
+  this state change on a bare GET, with no CSRF token and no Origin/Referer
+  check.)</p>
+  {% endif %}
+  <p><a href="/">Home</a></p>
+</body>
+</html>
